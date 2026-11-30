@@ -1,11 +1,11 @@
 {
   "name": "polymod",
-  "url" : "https://github.com/larsiusprime/polymod",
+  "url": "https://github.com/larsiusprime/polymod",
   "license": "MIT",
-  "tags": ["mod","game","data","asset"],
+  "tags": ["mod", "game", "data", "asset"],
   "description": "An atomic modding framework for Haxe games",
-  "version": "1.8.0",
-  "releasenote": "Dependencies, ZIP mods, blacklisting, and other improvements.",
+  "version": "2.0.0",
+  "releasenote": "Many improvements to HScripted classes, blacklisting, and error reporting",
   "contributors": ["MasterEric", "larsiusprime"],
   "dependencies": {
     "thx.semver": "",
