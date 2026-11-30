@@ -409,6 +409,11 @@ class ModFileSystem implements FileSystem
     b = null;
   }
 
+  public function delete(path:String):Bool
+	{
+		throw new haxe.exceptions.NotImplementedException();
+	}
+
   public function dir(path:String):Array<FileEntry>
   {
     var names = p.fileSystem.readDirectory(path);
