@@ -1,6 +1,7 @@
 package polymod.backends;
 
 import haxe.io.Bytes;
+import haxe.io.Path;
 import polymod.Polymod;
 import polymod.util.Util;
 import polymod.backends.PolymodAssetLibrary;
@@ -60,7 +61,9 @@ class HEAPSBackend implements IBackend
   public var modLoader(default, null):HEAPSModLoader;
   public var fallback(default, null):Loader;
 
-  public function new() {}
+  public function new()
+  {
+  }
 
   public function init(?params:FrameworkParams):Bool
   {
@@ -410,19 +413,39 @@ class ModFileSystem implements FileSystem
   }
 
   public function delete(path:String):Bool
-	{
-		throw new haxe.exceptions.NotImplementedException();
-	}
+  {
+    throw new haxe.exceptions.NotImplementedException();
+  }
 
   public function dir(path:String):Array<FileEntry>
   {
-    var names = p.fileSystem.readDirectory(path);
-    var arr = [];
-    for (name in names)
+    var result = new Map<String, FileEntry>();
+
+    // first default one
+    try
     {
-      arr.push(get(name));
+      for (e in b.fallback.fs.dir(path))
+            result.set(e.name, e);
     }
-    return arr;
+    catch (_)
+    {
+    }
+
+    // then mods
+    var modDir = p.file(path);
+    if (p.fileSystem.exists(modDir) && p.fileSystem.isDirectory(modDir))
+    {
+      for (name in p.fileSystem.readDirectory(modDir))
+      {
+        var modPath = (path == "" ? name : Path.join([path, name]));
+        var full = p.file(modPath);
+        if (p.fileSystem.isDirectory(full))
+            result.set(name, new ModFileEntry(modPath, null, this, modPath));
+        else
+          result.set(name, get(modPath));
+      }
+    }
+    return[for (e in result) e];
   }
 }
 #end
