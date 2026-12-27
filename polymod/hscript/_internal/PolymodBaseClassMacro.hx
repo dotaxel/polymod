@@ -39,12 +39,14 @@ class PolymodBaseClassMacro
   /**
    * A list of package name prefixes for which this macro should not be executed.
    */
-  public static final PACKAGE_FILTERS:Array<String> = ['polymod.', 'hl.'];
+  //public static final PACKAGE_FILTERS:Array<String> = ['polymod.', 'hl.'];
+  public static final PACKAGE_FILTERS:Array<String> = ['polymod.', 'hl.', 'haxe.', 'sys.', 'eval.', 'cpp.', 'js.', 'neko.'];
 
   static function useBridge():Bool
   {
     return Context.defined('cppia');
   }
+
 
   /**
    * Override Reflect's functions to point towards the abstract script class.
@@ -161,6 +163,11 @@ class PolymodBaseClassMacro
     if (cls.meta.has(PROCESS_FINISHED_META)) return null;
     cls.meta.add(PROCESS_FINISHED_META, [], pos);
 
+    // fucky way to know if its a std class
+    var clsFile = haxe.io.Path.normalize(Context.getPosInfos(cls.pos).file);
+    if (clsFile.indexOf("/std/") != -1 || clsFile.startsWith("std/"))
+      return buildPatchOnly(cls);
+  
     // Omit being able to extend some classes.
     if (cls.isInterface || cls.isAbstract || cls.isExtern || cls.isFinal) return buildPatchOnly(cls);
 

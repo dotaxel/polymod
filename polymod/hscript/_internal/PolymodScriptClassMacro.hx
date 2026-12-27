@@ -653,7 +653,7 @@ class PolymodScriptClassMacro
         #if js
         var abstractImplType:Null<Class<Dynamic>> = resolveClass(abstractPath);
         #else
-        var abstractImplType:Null<Class<Dynamic>> = cast Type.resolveClass(abstractImplPath);
+        var abstractImplType:Null<Class<Dynamic>> = cast std.Type.resolveClass(abstractImplPath);
         #end
 
         if (abstractImplType == null)
@@ -667,7 +667,7 @@ class PolymodScriptClassMacro
 
         if (abstractPolymodImplPath != null)
         {
-          abstractPolymodImplType = cast Type.resolveClass(abstractPolymodImplPath);
+          abstractPolymodImplType = cast std.Type.resolveClass(abstractPolymodImplPath);
         }
 
         result.set(abstractPath,
@@ -703,7 +703,7 @@ class PolymodScriptClassMacro
 
         var fieldPath:String = element[0];
         var reflectClassPath:String = element[1];
-        var reflectClass:Class<Dynamic> = cast Type.resolveClass(reflectClassPath);
+        var reflectClass:Class<Dynamic> = cast std.Type.resolveClass(reflectClassPath);
 
         result.set(fieldPath, reflectClass);
       }

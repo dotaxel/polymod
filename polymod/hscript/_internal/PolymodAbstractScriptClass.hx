@@ -267,7 +267,7 @@ abstract PolymodAbstractScriptClass(PolymodScriptClass) from PolymodScriptClass
       {
         return this._interp.error(EBlacklistedField(name));
       }
-      
+
       try {
         if (!onlyInScripts && setClassObjectField(this.superClass, name, value, bypassAccessor))
         {
